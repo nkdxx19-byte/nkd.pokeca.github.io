@@ -19,7 +19,25 @@
 <style>[hidden]{display:none!important}.cloudhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.cloudhead p{margin:0} #app[inert]{opacity:.7}</style>
 <style>
 .locations-editor{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8faff}.loc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.loc-head strong{font-size:17px}.loc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(75px,110px) auto;gap:8px;align-items:end;margin-bottom:8px}.loc-row button{margin-bottom:1px}.loc-list{display:grid;gap:5px;margin-top:5px}.loc-line{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;min-width:210px}.loc-line>span{overflow-wrap:anywhere;max-width:160px}.loc-line .qty button{min-height:30px;padding:2px 7px}.loc-line .qty strong{min-width:23px}.loc-total{font-size:19px;font-weight:700}.loc-help{margin:5px 0 10px}@media(max-width:650px){.loc-row{grid-template-columns:minmax(0,1fr) 72px auto;gap:5px}.loc-row button{padding:5px 8px}.locations-editor{padding:10px}}
-</style></head>
+</style>
+<!-- Ver.4.1: パソコンのポインター表示・スマートフォンの入力時ズーム対策 -->
+<style>
+/* 通常の文章は矢印、編集できる入力欄は文字入力カーソル。文字選択は維持。 */
+body { cursor: default; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([readonly]), textarea:not([readonly]) { cursor: text; }
+button, select, input[type="checkbox"], input[type="radio"], label.checklabel, a[href] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+input[readonly], textarea[readonly] { cursor: default; }
+/* 小さい入力文字が原因のiOS Safariの自動拡大を防ぐ。手動ズームは制限しない。 */
+@media (max-width: 650px), (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+  #loginForm .fields { grid-template-columns: minmax(0, 1fr); }
+  #loginForm .actions { display: block; }
+  #loginButton { width: 100%; min-height: 44px; }
+  #loginForm input { min-height: 44px; }
+}
+</style>
+</head>
 <body>
 <header><div><h1>ポケカ コレクション管理</h1><p>手持ちのカードを、自分だけのコレクションに。｜保管場所別管理対応</p></div></header>
 <main>
